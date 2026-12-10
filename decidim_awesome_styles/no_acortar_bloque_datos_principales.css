@@ -1,0 +1,36 @@
+/* =============================================================================
+   Muestra siempre completa la descripción del bloque "Datos principales".
+   Elimina la limitación de altura, el difuminado y el botón "Ver más".
+   Compatible con las variantes data-component y data-controller de Decidim.
+   ============================================================================= */
+
+/* 1. Elimina la limitación de altura del texto */
+.content-block__description[data-component="accordion"]
+  [id^="panel-view-more-"],
+.content-block__description[data-controller="accordion"]
+  [id^="panel-view-more-"] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* 2. Elimina el difuminado inferior */
+.content-block__description[data-component="accordion"]
+  [id^="panel-view-more-"]::before,
+.content-block__description[data-component="accordion"]
+  [id^="panel-view-more-"]::after,
+.content-block__description[data-controller="accordion"]
+  [id^="panel-view-more-"]::before,
+.content-block__description[data-controller="accordion"]
+  [id^="panel-view-more-"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 3. Oculta el botón "Ver más / Ver menos" */
+.content-block__description[data-component="accordion"]
+  > button[data-controls^="panel-view-more-"],
+.content-block__description[data-controller="accordion"]
+  > button[data-controls^="panel-view-more-"] {
+  display: none !important;
+}

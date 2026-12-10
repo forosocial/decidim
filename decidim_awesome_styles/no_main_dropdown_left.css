@@ -1,0 +1,35 @@
+/* ==============================================================================
+  Oculta los contenidos laterales en todos los dispositivos.
+  Los ajustes de anchura se aplican únicamente en escritorio. 
+  =============================================================================== */
+
+.menu-bar__main-dropdown__left,
+.menu-bar__main-dropdown__bottom-right {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  /* Menú principal: conserva únicamente la zona de enlaces */
+  .menu-bar__main-dropdown {
+    width: 400px !important;
+    min-width:0 !important;
+    max-width: calc(100vw - 2rem) !important;
+  }
+  
+   /* Los enlaces ocupan todo el ancho restante */
+  .menu-bar__dropdown-menu,
+  .menu-bar__main-dropdown__menu,
+  .menu-bar__main-dropdown__top,
+  .menu-bar__main-dropdown__top-menu {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  /* Compatibilidad con otras versiones de Decidim */
+  .menu-bar__main-dropdown__top-right,
+  .menu-bar__main-dropdown__bottom-right {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
