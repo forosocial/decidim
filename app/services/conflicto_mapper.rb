@@ -186,4 +186,23 @@ class ConflictoMapper
       "#{I18n.l(meeting.start_time, format: fmt)} – #{I18n.l(meeting.end_time, format: fmt)}"
     end
   end
+
+  # Asambleas que tienen asignado el mismo item del árbol Pacto
+  # que la propuesta recibida.
+  #
+  # Devuelve solamente asambleas de la misma organización,
+  # publicadas y visibles públicamente.
+  def self.asambleas_de_pacto(propuesta)
+    pacto_item = pacto_item_de(propuesta)
+    return Decidim::Assembly.none unless pacto_item
+
+    organization = propuesta.component.participatory_space.organization
+
+    Decidim::Assembly
+      .where(organization: organization)
+      .public_spaces
+      .joins(:taxonomies)
+      .where(decidim_taxonomies: { id: pacto_item.id })
+      .distinct
+  end
 end

@@ -10,3 +10,4 @@ eu:
         aborda_conflicto_html: "Proposamen honek gatazkari aurre egiten dio:"
         aborda_conflictos_html: "Proposamen honek gatazka hauek konpontzen ditu:"
         sin_propuestas_html: "Gatazka honek ez du proposamenik oraindik"
+        pacto_gestionado_por_html: "Akordio hau kudeatzen du %{assembly_link}"

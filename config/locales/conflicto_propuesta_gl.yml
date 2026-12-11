@@ -10,3 +10,4 @@ gl:
         aborda_conflicto_html: "Esta proposta aborda o conflito:"
         aborda_conflictos_html: "Esta proposta aborda os seguintes conflitos:"
         sin_propuestas_html: "Este conflito aínda non ten propostas"
+        pacto_gestionado_por_html: "Este pacto está xestionado por %{assembly_link}"

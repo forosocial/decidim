@@ -10,3 +10,4 @@ en:
         aborda_conflicto_html: "This proposal addresses the conflict:"
         aborda_conflictos_html: "This proposal addresses the following conflicts:"
         sin_propuestas_html: "This conflict has no proposals yet"
+        pacto_gestionado_por_html: "This pact is managed by %{assembly_link}"
