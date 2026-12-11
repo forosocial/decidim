@@ -270,6 +270,30 @@ extra_admin_link(
         </section>
       <% end %>
   <% end %>
+  
+  <%# -----INICIO --------- Enlace al Circulo gestor -----------------%>
+  <% asambleas_gestoras = ConflictoMapper.asambleas_de_pacto(@proposal).to_a %>
+
+  <% if asambleas_gestoras.any? %>
+    <div class="flash flex-col warning pacto-asambleas-gestoras">
+      <% asambleas_gestoras.each do |asamblea| %>
+        <p class="conflictos-abordados__vertodos">
+          <%= t(
+            "pacto_gestionado_por_html",
+            scope: "decidim.conflicto_propuesta.overrides",
+            assembly_link: link_to(
+              translated_attribute(asamblea.title),
+              resource_locator(asamblea).path,
+              class: "conflictos-abordados__enlace"
+            )
+          ) %>
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+  
+  <%# -----INICIO --------- Enlace al Circulo gestor -----------------%>
+
   <%# -------------------------- %>
   <%# Fin de las modificación    %>
   <%# -------------------------- %>

@@ -10,3 +10,4 @@ es:
         aborda_conflicto_html: "Esta propuesta aborda el conflicto:"
         aborda_conflictos_html: "Esta propuesta aborda los conflictos:"
         sin_propuestas_html: "Este conflicto no tiene propuestas todavía"
+        pacto_gestionado_por_html: "Este pacto es gestionado por %{assembly_link}"
