@@ -112,11 +112,33 @@ extra_admin_link(
   <%# Nuevos enlaces insertados aquí %>
   <%# ------------------------------ %>
 
+  <%# -----INICIO --------- Enlace al Circulo gestor -----------------%>
+  <% asambleas_gestoras = ConflictoMapper.asambleas_de_pacto(@proposal).to_a %>
+
+  <% if asambleas_gestoras.any? %>
+    <div class="flash flex-col warning pacto-asambleas-gestoras">
+      <% asambleas_gestoras.each do |asamblea| %>
+        <p class="conflictos-abordados__vertodos">
+          <%= t(
+            "pacto_gestionado_por_html",
+            scope: "decidim.conflicto_propuesta.overrides",
+            assembly_link: link_to(
+              translated_attribute(asamblea.title),
+              resource_locator(asamblea).path,
+              class: "conflictos-abordados__enlace"
+            )
+          ) %>
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+  
+  <%# -----FIN DEL --------- Enlace al Circulo gestor -----------------%>
+
   <% componente_actual = @proposal.decidim_component_id %>
   <% id_componente_pactos = ConflictoMapper.id_componente_pactos %>
   <% id_componente_conflictos = ConflictoMapper.id_componente_conflictos %>
   <% id_componente_propuestas = ConflictoMapper.id_componente_propuestas %>
-
 
   <% if [id_componente_conflictos, id_componente_propuestas].include?(componente_actual) %>
     <%# El componente actual es un conflicto o una propuesta %>
@@ -162,8 +184,6 @@ extra_admin_link(
         </section>
       <% end %>
     <% end %>
-
-
 
     <% aborda_conflictos = ConflictoMapper.conflictos_de_propuesta(@proposal, comp_conflictos) %>
     <% if aborda_conflictos.any? %>
@@ -240,63 +260,35 @@ extra_admin_link(
       <%# -------------------------- %>
     <% end %>
 
-
-      <%# ---- En ambas: ver todos los conflictos del pacto ---- %>
-      <% if pacto || (comp_conflictos && tax_pacto_id) %>
-        <section class="conflictos-abordados conflictos-abordados--pacto">
-          <% if pacto %>
-            
-            <div class="conflictos-abordados__titulo">
-              <%= t("vision", scope: "decidim.conflicto_propuesta.overrides") %>
-            </div>
-
-            <div class="conflictos-abordados__lista">
-              <h2 class="conflictos-abordados__item">
-                <%= link_to present(pacto).title, resource_locator(pacto).path, target: "_blank", rel: "noopener noreferrer", class: "conflictos-abordados__enlace" %>
-              </h2>
-
-              <% if comp_conflictos && tax_pacto_id %>
-                <% query = { filter: { with_any_taxonomies: { pacto_root_id => [tax_pacto_id] } } }.to_query %>
-                <p class="conflictos-abordados__vertodos">
-                  <%= link_to t("ver_todos_conflictos_html", scope: "decidim.conflicto_propuesta.overrides"),
-                        "#{main_component_path(comp_conflictos)}?#{query}", target: "_blank", rel: "noopener noreferrer",
-                        class: "conflictos-abordados__enlace" %>
-                </p>
-              <% end %>
-            </div>
-
-          <% end %>
+    <%# ---- En ambas: ver todos los conflictos del pacto ---- %>
+    <% if pacto || (comp_conflictos && tax_pacto_id) %>
+      <section class="conflictos-abordados conflictos-abordados--pacto">
+        <% if pacto %>
+          
+          <div class="conflictos-abordados__titulo">
+            <%= t("vision", scope: "decidim.conflicto_propuesta.overrides") %>
           </div>
-        </section>
-      <% end %>
-  <% end %>
-  
-  <%# -----INICIO --------- Enlace al Circulo gestor -----------------%>
-  <% asambleas_gestoras = ConflictoMapper.asambleas_de_pacto(@proposal).to_a %>
 
-  <% if asambleas_gestoras.any? %>
-    <div class="flash flex-col warning pacto-asambleas-gestoras">
-      <% asambleas_gestoras.each do |asamblea| %>
-        <p class="conflictos-abordados__vertodos">
-          <%= t(
-            "pacto_gestionado_por_html",
-            scope: "decidim.conflicto_propuesta.overrides",
-            assembly_link: link_to(
-              translated_attribute(asamblea.title),
-              resource_locator(asamblea).path,
-              class: "conflictos-abordados__enlace"
-            )
-          ) %>
-        </p>
-      <% end %>
-    </div>
-  <% end %>
-  
-  <%# -----INICIO --------- Enlace al Circulo gestor -----------------%>
+          <div class="conflictos-abordados__lista">
+            <h2 class="conflictos-abordados__item">
+              <%= link_to present(pacto).title, resource_locator(pacto).path, target: "_blank", rel: "noopener noreferrer", class: "conflictos-abordados__enlace" %>
+            </h2>
 
-  <%# -------------------------- %>
-  <%# Fin de las modificación    %>
-  <%# -------------------------- %>
+            <% if comp_conflictos && tax_pacto_id %>
+              <% query = { filter: { with_any_taxonomies: { pacto_root_id => [tax_pacto_id] } } }.to_query %>
+              <p class="conflictos-abordados__vertodos">
+                <%= link_to t("ver_todos_conflictos_html", scope: "decidim.conflicto_propuesta.overrides"),
+                      "#{main_component_path(comp_conflictos)}?#{query}", target: "_blank", rel: "noopener noreferrer",
+                      class: "conflictos-abordados__enlace" %>
+              </p>
+            <% end %>
+          </div>
+
+        <% end %>
+        </div>
+      </section>
+    <% end %>
+  <% end %>
 
   <%# ----------------------------------------- %>
   <%#- Enlace a los Conflictos de un Pacto      %>
@@ -320,8 +312,6 @@ extra_admin_link(
   <section class="layout-main__section">
     <%= cell "decidim/amendable/amendments", @proposal %>
   </section>
-
-  
 
   <%= render partial: "actions" %>
 
