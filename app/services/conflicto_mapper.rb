@@ -153,16 +153,26 @@ class ConflictoMapper
     count_con_pacto_e_hijos(componente_propuestas, pacto_item.id, hijo_ids)
   end
 
-  # Número de propuestas del componente Propuestas asociadas a un (pacto, conflicto) concreto
-  def self.propuestas_para_conflicto(conflicto, componente_propuestas)
+  # Propuestas del componente Propuestas asociadas a un (pacto, conflicto) concreto
+  def self.propuestas_de_conflicto(conflicto, componente_propuestas)
     pacto_item = pacto_item_de(conflicto)
     item_conf = conflicto_item_de(conflicto)
-    return 0 unless pacto_item && item_conf
+    return Decidim::Proposals::Proposal.none unless pacto_item && item_conf
 
     hijo_ids = item_conf.children.ids
-    return 0 if hijo_ids.empty?
+    return Decidim::Proposals::Proposal.none if hijo_ids.empty?
 
-    count_con_pacto_e_hijos(componente_propuestas, pacto_item.id, hijo_ids)
+    base = Decidim::Proposals::Proposal.published.not_hidden
+                                       .where(decidim_component_id: componente_propuestas.id)
+    base
+      .where(id: Decidim::Proposals::Proposal.joins(:taxonomies).where(decidim_taxonomies: { id: pacto_item.id }).select(:id))
+      .where(id: Decidim::Proposals::Proposal.joins(:taxonomies).where(decidim_taxonomies: { id: hijo_ids }).select(:id))
+      .order(:id)
+  end
+
+  # Número de propuestas del componente Propuestas asociadas a un (pacto, conflicto) concreto
+  def self.propuestas_para_conflicto(conflicto, componente_propuestas)
+    propuestas_de_conflicto(conflicto, componente_propuestas).count
   end
 
   def self.count_con_pacto_e_hijos(componente_propuestas, pacto_item_id, hijo_ids)
@@ -172,6 +182,17 @@ class ConflictoMapper
       .where(id: Decidim::Proposals::Proposal.joins(:taxonomies).where("decidim_taxonomies.id = ?", pacto_item_id).select(:id))
       .where(id: Decidim::Proposals::Proposal.joins(:taxonomies).where("decidim_taxonomies.id IN (?)", hijo_ids).select(:id))
       .count
+  end
+
+  # Conflictos publicados asociados al mismo item del árbol Pacto
+  def self.conflictos_de_pacto(pacto_item_id, componente_conflictos)
+    return Decidim::Proposals::Proposal.none unless pacto_item_id && componente_conflictos
+
+    Decidim::Proposals::Proposal.published.not_hidden
+                                .where(decidim_component_id: componente_conflictos.id, decidim_proposals_proposal_state_id: nil)
+                                .joins(:taxonomies)
+                                .where(decidim_taxonomies: { id: pacto_item_id })
+                                .order(:id)
   end
 
   # Texto de fecha de un encuentro, sin hora: día único "18/10/2026"

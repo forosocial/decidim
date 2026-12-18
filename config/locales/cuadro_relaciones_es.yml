@@ -1,7 +1,4 @@
-# config/locales/agrupaciones.es.yml
-# Mergear con el es.yml existente del proyecto (o renombrar a es.yml si
-# se prefiere un solo fichero por idioma).
-
+# config/locales/cuadro_relaciones_es.yml
 es:
   errors:
     messages:
@@ -56,3 +53,22 @@ es:
         show:
           ver_relacionadas: "Propuestas relacionadas dentro de la agrupación '%{grupo}')"
           propuestas_relacionadas_html: "Propuestas relacionadas (%{grupo})"
+    conflicto_propuesta:
+      overrides:
+        vision: "Visión:"
+        ver_todas_propuestas_html: "Ver <strong>todas las Propuestas</strong> planteadas para abordar este Conflicto"
+        ver_todos_conflictos_html: "Ver <strong>todos los Conflictos</strong> identificados de este Pacto"
+        crear_propuesta_conflicto: "Crear propuesta para abordar este conflicto"
+        aborda_conflicto_html: "Esta propuesta aborda el conflicto:"
+        aborda_conflictos_html: "Esta propuesta aborda los conflictos:"
+        sin_propuestas_html: "Este conflicto no tiene propuestas todavía"
+        pacto_gestionado_por_html: "Este pacto es gestionado por %{assembly_link}"
+      cuadro_relaciones:
+        encabezado: "CUADRO DE RELACIONES"
+        titulo_propuestas_relacionadas: "Propuestas relacionadas"
+        grupo: "Grupo"
+        titulo_conflictos_abordados: "Conflictos que aborda esta propuesta"
+        titulo_propuestas_conflicto: "Propuestas planteadas para abordar este conflicto"
+        titulo_vision: "Visión"
+        titulo_conflictos_pacto: "Conflictos identificados en este Pacto"
+        titulo_circulo_gestor: "Circulo que lo gestiona"

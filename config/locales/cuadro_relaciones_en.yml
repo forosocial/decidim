@@ -1,7 +1,4 @@
-# config/locales/agrupaciones.en.yml
-# English template: review/adjust the texts marked with TODO before
-# enabling the locale.
-
+# config/locales/cuadro_relaciones_en.yml
 en:
   errors:
     messages:
@@ -9,13 +6,13 @@ en:
   activemodel:
     attributes:
       agrupacion:
-        nombre: "Group name" # TODO: review
+        nombre: "Group name"
         proposal_ids: "Proposals"
   decidim:
     proposals:
       admin:
         menu:
-          agrupaciones: "Proposal groups" # TODO: review
+          agrupaciones: "Proposal groups"
         agrupaciones:
           index:
             titulo: "Proposal groups"
@@ -56,3 +53,22 @@ en:
         show:
           ver_relacionadas: "View related proposals: %{grupo}"
           propuestas_relacionadas_html: "Related proposals (%{grupo})"
+    conflicto_propuesta:
+      overrides:
+        vision: "View:"
+        ver_todas_propuestas_html: "See <strong>all Proposals</strong> raised to address this Conflict"
+        ver_todos_conflictos_html: "See <strong>all Conflicts</strong> identified in this Pact"
+        crear_propuesta_conflicto: "Create a proposal to address this conflict"
+        aborda_conflicto_html: "This proposal addresses the conflict:"
+        aborda_conflictos_html: "This proposal addresses the following conflicts:"
+        sin_propuestas_html: "This conflict has no proposals yet"
+        pacto_gestionado_por_html: "This pact is managed by %{assembly_link}"
+      cuadro_relaciones:
+        encabezado: "RELATIONSHIP TABLE"
+        titulo_propuestas_relacionadas: "Related proposals"
+        grupo: "Group"
+        titulo_conflictos_abordados: "Conflicts addressed by this proposal"
+        titulo_propuestas_conflicto: "Proposals raised to address this conflict"
+        titulo_vision: "Vision"
+        titulo_conflictos_pacto: "Conflicts identified in this Pact"
+        titulo_circulo_gestor: "Circle that manages it"

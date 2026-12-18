@@ -1,6 +1,4 @@
-# config/locales/agrupaciones.ca.yml
-# Català
-
+# config/locales/cuadro_relaciones_ca.yml
 ca:
   errors:
     messages:
@@ -55,3 +53,22 @@ ca:
         show:
           ver_relacionadas: "Veure propostes relacionades: %{grupo}"
           propuestas_relacionadas_html: "Propostes relacionades (%{grupo})"
+    conflicto_propuesta:
+      overrides:
+        vision: "Visió:"
+        ver_todas_propuestas_html: "Veure <strong>totes les Propostes</strong> plantejades per abordar aquest Conflicte"
+        ver_todos_conflictos_html: "Veure <strong>tots els Conflictes</strong> identificats d'aquest Pacte"
+        crear_propuesta_conflicto: "Crear proposta per abordar aquest conflicte"
+        aborda_conflicto_html: "Aquesta proposta aborda el conflicte:"
+        aborda_conflictos_html: "Aquesta proposta aborda els conflictes:"
+        sin_propuestas_html: "Aquest conflicte encara no té propostes"
+        pacto_gestionado_por_html: "Aquest pacte és gestionat per %{assembly_link}"
+      cuadro_relaciones:
+        encabezado: "QUADRE DE RELACIONS"
+        titulo_propuestas_relacionadas: "Propostes relacionades"
+        grupo: "Grup"
+        titulo_conflictos_abordados: "Conflictes que aborda aquesta proposta"
+        titulo_propuestas_conflicto: "Propostes plantejades per abordar aquest conflicte"
+        titulo_vision: "Visió"
+        titulo_conflictos_pacto: "Conflictes identificats en aquest Pacte"
+        titulo_circulo_gestor: "Cercle que el gestiona"

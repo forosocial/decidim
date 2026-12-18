@@ -1,6 +1,4 @@
-# config/locales/agrupaciones.gl.yml
-# Galego
-
+# config/locales/cuadro_relaciones_gl.yml
 gl:
   errors:
     messages:
@@ -55,3 +53,22 @@ gl:
         show:
           ver_relacionadas: "Ver propostas relacionadas: %{grupo}"
           propuestas_relacionadas_html: "Propostas relacionadas (%{grupo})"
+    conflicto_propuesta:
+      overrides:
+        vision: "Visión:"
+        ver_todas_propuestas_html: "Ver <strong>todas as Propuestas</strong> expostas para abordar este Conflito"
+        ver_todos_conflictos_html: "Ver <strong>todos os Conflitos</strong> identificados deste Pacto"
+        crear_propuesta_conflicto: "Crear proposta para abordar este conflito"
+        aborda_conflicto_html: "Esta proposta aborda o conflito:"
+        aborda_conflictos_html: "Esta proposta aborda os seguintes conflitos:"
+        sin_propuestas_html: "Este conflito aínda non ten propostas"
+        pacto_gestionado_por_html: "Este pacto está xestionado por %{assembly_link}"
+      cuadro_relaciones:
+        encabezado: "CADRO DE RELACIÓNS"
+        titulo_propuestas_relacionadas: "Propostas relacionadas"
+        grupo: "Grupo"
+        titulo_conflictos_abordados: "Conflitos que aborda esta proposta"
+        titulo_propuestas_conflicto: "Propostas plantexadas para abordar este conflito"
+        titulo_vision: "Visión"
+        titulo_conflictos_pacto: "Conflitos identificados neste Pacto"
+        titulo_circulo_gestor: "Círculo que o xestiona"

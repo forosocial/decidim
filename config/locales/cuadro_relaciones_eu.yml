@@ -1,6 +1,4 @@
-# config/locales/agrupaciones.eu.yml
-# Euskara (siguiendo el glosario de Decidim: proposal -> iradokizuna)
-
+# config/locales/cuadro_relaciones_eu.yml
 eu:
   errors:
     messages:
@@ -55,3 +53,22 @@ eu:
         show:
           ver_relacionadas: "Ikusi lotutako iradokizunak: %{grupo}"
           propuestas_relacionadas_html: "Lotutako iradokizunak (%{grupo})"
+    conflicto_propuesta:
+      overrides:
+        vision: "Ikuspegi:"
+        ver_todas_propuestas_html: "Ikusi <strong>Proposamen guztiak</strong> Gatazka hau lantzeko planteatutakoak"
+        ver_todos_conflictos_html: "Ikusi <strong>Gatazka guztiak</strong> Itun honetan identifikatuak"
+        crear_propuesta_conflicto: "Sortu proposamena gatazka hau lantzeko"
+        aborda_conflicto_html: "Proposamen honek gatazkari aurre egiten dio:"
+        aborda_conflictos_html: "Proposamen honek gatazka hauek konpontzen ditu:"
+        sin_propuestas_html: "Gatazka honek ez du proposamenik oraindik"
+        pacto_gestionado_por_html: "Akordio hau kudeatzen du %{assembly_link}"
+      cuadro_relaciones:
+        encabezado: "ERLAZIOEN TAULA"
+        titulo_propuestas_relacionadas: "Lotutako iradokizunak"
+        grupo: "Taldea"
+        titulo_conflictos_abordados: "Iradokizun honek lantzen dituen gatazkak"
+        titulo_propuestas_conflicto: "Gatazka hau lantzeko planteatutako iradokizunak"
+        titulo_vision: "Ikuspegi"
+        titulo_conflictos_pacto: "Itun honetan identifikatutako gatazkak"
+        titulo_circulo_gestor: "Kudeatzen duen zirkulua"

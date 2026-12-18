@@ -1,0 +1,84 @@
+/* Cuadro de relaciones para app/views/decidim/proposals/proposals/show.html.erb */
+
+.cuadro-relaciones-propuestas {
+  --conflictos-color: #eab308;
+  --conflictos-fondo: #fffbf2;
+  --conflictos-enlace: #1a1a1a;
+
+  width: 100%;
+  margin: 2rem 0;
+  border: 1px solid var(--conflictos-color);
+  border-left: 4px solid var(--conflictos-color);
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  background-color: transparent;
+}
+
+.cuadro-relaciones-propuestas__encabezado,
+.cuadro-relaciones-propuestas__titulo,
+.cuadro-relaciones-propuestas__contenido {
+  padding: 1rem;
+  border-bottom: 1px solid var(--conflictos-color);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.cuadro-relaciones-propuestas__encabezado {
+  background-color: var(--conflictos-fondo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cuadro-relaciones-propuestas__titulo {
+  background-color: var(--conflictos-fondo);
+  font-weight: 600;
+}
+
+.cuadro-relaciones-propuestas__contenido {
+  background-color: transparent;
+}
+
+.cuadro-relaciones-propuestas tbody tr:last-child > td {
+  border-bottom: 0;
+}
+
+.cuadro-relaciones-propuestas__grupo + .cuadro-relaciones-propuestas__grupo {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--conflictos-color);
+}
+
+.cuadro-relaciones-propuestas__grupo-titulo {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.cuadro-relaciones-propuestas__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cuadro-relaciones-propuestas__item + .cuadro-relaciones-propuestas__item {
+  margin-top: 0.5rem;
+}
+
+.cuadro-relaciones-propuestas__enlace {
+  color: #{"rgb(var(--secondary))"};
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cuadro-relaciones-propuestas__enlace:hover {
+  text-decoration: none;
+}
+
+.cuadro-relaciones-propuestas__acciones {
+  margin-top: 1rem;
+}
+
+.cuadro-relaciones-propuestas__acciones:empty {
+  display: none;
+}
